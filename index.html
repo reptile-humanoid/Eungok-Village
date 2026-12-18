@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>은곡(隱谷): 돌아갈 수 없는 마을 — 공식 세계관 &amp; 생존 공략 가이드</title>
+
+  <!-- Google Fonts: Noto Serif KR & Nanum Pen Script & Pretendard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090b',
+            woodstone: '#121215',
+            parchment: '#e5e5e0',
+            talisman: '#991b1b',
+            blood: '#dc2626',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif KR"', 'serif'],
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+            hand: ['"Nanum Pen Script"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #09090b;
+      --bg-card: #121215;
+      --text-parchment: #e5e5e0;
+      --accent-talisman: #991b1b;
+      --accent-blood: #dc2626;
+    }
+
+    body {
+      background-color: #09090b;
+      color: #e5e5e0;
+      font-family: 'Pretendard', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #991b1b;
+    }
+
+    /* Flowing Fog CSS Animation */
+    .fog-wrapper {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .fog-layer {
+      position: absolute;
+      top: 0;
+      left: -50%;
+      width: 200%;
+      height: 100%;
+      background:
+        radial-gradient(ellipse at 20% 35%, rgba(229, 229, 224, 0.045) 0%, transparent 55%),
+        radial-gradient(ellipse at 70% 65%, rgba(161, 161, 170, 0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 45% 85%, rgba(153, 27, 27, 0.03) 0%, transparent 60%);
+      animation: fogDrift 34s ease-in-out infinite alternate;
+      filter: blur(24px);
+    }
+    .fog-layer-2 {
+      animation: fogDriftReverse 48s ease-in-out infinite alternate;
+      opacity: 0.75;
+    }
+    @keyframes fogDrift {
+      0% { transform: translate3d(-6%, -2%, 0) scale(1); }
+      50% { transform: translate3d(4%, 3%, 0) scale(1.06); }
+      100% { transform: translate3d(10%, -1%, 0) scale(1.02); }
+    }
+    @keyframes fogDriftReverse {
+      0% { transform: translate3d(8%, 2%, 0) scale(1.04); }
+      50% { transform: translate3d(-5%, -3%, 0) scale(1); }
+      100% { transform: translate3d(-10%, 2%, 0) scale(1.07); }
+    }
+
+    /* Night Sunset Alert Mode (18:00 Toggle) */
+    .sunset-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    body.night-alert .sunset-vignette {
+      opacity: 1;
+      animation: redBorderPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes redBorderPulse {
+      0%, 100% {
+        box-shadow: inset 0 0 45px rgba(220, 38, 38, 0.55), inset 0 0 120px rgba(153, 27, 27, 0.35);
+      }
+      50% {
+        box-shadow: inset 0 0 85px rgba(220, 38, 38, 0.85), inset 0 0 180px rgba(153, 27, 27, 0.55);
+      }
+    }
+    body.night-alert .night-shift-card {
+      border-color: rgba(220, 38, 38, 0.45);
+    }
+
+    /* Gothic Grain & Investigation Board Texture */
+    .board-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Refined Weathered Field Notebook Page */
+    .aged-memo {
+      position: relative;
+      background-color: #cfc7b4;
+      background-image:
+        radial-gradient(ellipse at 92% 94%, rgba(30, 24, 18, 0.22) 0%, rgba(45, 36, 28, 0.08) 22%, transparent 48%),
+        radial-gradient(ellipse at 8% 6%, rgba(82, 65, 45, 0.14) 0%, transparent 45%),
+        repeating-linear-gradient(180deg, transparent, transparent 33px, rgba(78, 66, 52, 0.13) 34px),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.12) 0%, rgba(0, 0, 0, 0.05) 55%, rgba(28, 22, 16, 0.14) 100%);
+      color: #1f1a15;
+      border-radius: 3px;
+      box-shadow:
+        inset 0 0 38px rgba(45, 35, 25, 0.22),
+        0 24px 55px rgba(0, 0, 0, 0.85);
+    }
+    .aged-memo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Subtle Red Ink Hand-drawn Underline */
+    .red-ink-mark {
+      background-image: linear-gradient(transparent 84%, rgba(136, 19, 19, 0.72) 84%, rgba(136, 19, 19, 0.72) 93%, transparent 93%);
+      padding-bottom: 2px;
+    }
+
+    /* Talisman Stamp Style */
+    .talisman-badge {
+      border: 1px solid rgba(220, 38, 38, 0.55);
+      background: linear-gradient(180deg, rgba(153, 27, 27, 0.25) 0%, rgba(69, 10, 10, 0.45) 100%);
+      box-shadow: 0 0 15px rgba(153, 27, 27, 0.22);
+    }
+
+    /* Accordion smooth & complete reveal/collapse */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      min-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+    .accordion-item.open .accordion-inner {
+      opacity: 1;
+      visibility: visible;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-parchment antialiased selection:bg-talisman selection:text-white">
+
+  <!-- Background Fog Layers -->
+  <div class="fog-wrapper" aria-hidden="true">
+    <div class="fog-layer"></div>
+    <div class="fog-layer fog-layer-2"></div>
+  </div>
+
+  <!-- Night Alert Red Pulsing Screen Vignette -->
+  <div class="sunset-vignette" aria-hidden="true"></div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <span class="flex h-8 w-8 items-center justify-center rounded border border-talisman/70 bg-talisman/20 font-serif text-sm font-bold text-red-400 transition group-hover:bg-talisman group-hover:text-white">
+          隱
+        </span>
+        <div class="leading-tight">
+          <span class="block font-serif text-sm font-bold tracking-wider text-parchment sm:text-base">은곡(隱谷)</span>
+          <span class="hidden text-[11px] tracking-widest text-zinc-400 sm:block">돌아갈 수 없는 마을 · 생존 수사 기록</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden items-center gap-6 text-xs font-medium tracking-wide text-zinc-300 lg:flex">
+        <a href="#lore" class="transition hover:text-red-400">세계관 &amp; 규칙</a>
+        <a href="#characters" class="transition hover:text-red-400">등장인물</a>
+        <a href="#map" class="transition hover:text-red-400">마을 지도</a>
+        <a href="#hints" class="transition hover:text-red-400">시작 &amp; 비밀 힌트</a>
+        <a href="#templates" class="transition hover:text-red-400">유저 설정</a>
+      </nav>
+
+      <!-- Right: Real-time Clock & 18:00 Sunset Alert Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden items-center gap-1.5 rounded border border-zinc-800 bg-woodstone px-2.5 py-1.5 text-xs text-zinc-400 sm:flex">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" id="status-dot"></span>
+          <span id="live-clock" class="font-mono tracking-tight text-zinc-200">17:42:00</span>
+        </div>
+
+        <button
+          id="sunset-toggle-btn"
+          type="button"
+          onclick="toggleSunsetAlert()"
+          class="flex items-center gap-1.5 rounded border border-talisman/70 bg-talisman/20 px-3 py-1.5 text-xs font-semibold text-red-300 shadow-lg transition hover:bg-talisman hover:text-white active:scale-95"
+          aria-pressed="false"
+        >
+          <span class="inline-block h-2 w-2 rounded-full bg-red-500 animate-pulse"></span>
+          <span id="sunset-btn-label">18:00 (일몰 경보)</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          onclick="toggleMobileMenu()"
+          class="rounded border border-zinc-800 bg-woodstone p-1.5 text-zinc-300 lg:hidden"
+          aria-label="메뉴 열기"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Night Alert Banner (Visible when 18:00 mode is ON) -->
+    <div id="night-alert-banner" class="hidden border-t border-red-700/60 bg-red-950/90 px-4 py-2 text-center text-xs font-medium tracking-wide text-red-200">
+      ⚠ [18:00 본 사이렌 발령] 일몰이 완료되었습니다. 모든 창문의 암막 커튼을 닫고, 밖에서 들리는 가족의 목소리에 절대 응답하지 마십시오.
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobile-menu" class="hidden border-t border-zinc-800 bg-woodstone/95 px-4 py-3 lg:hidden">
+      <div class="flex flex-col gap-2.5 text-sm text-zinc-300">
+        <a href="#lore" onclick="toggleMobileMenu()" class="py-1 hover:text-red-400">② 세계관 &amp; 생존 규칙</a>
+        <a href="#characters" onclick="toggleMobileMenu()" class="py-1 hover:text-red-400">③ 등장인물 프로필</a>
+        <a href="#map" onclick="toggleMobileMenu()" class="py-1 hover:text-red-400">④ 마을 지도 &amp; 내부 안내</a>
+        <a href="#hints" onclick="toggleMobileMenu()" class="py-1 hover:text-red-400">⑤ 시작 설정 &amp; 비밀 힌트</a>
+        <a href="#templates" onclick="toggleMobileMenu()" class="py-1 hover:text-red-400">⑥ 추천 유저 설정</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 board-grid">
+
+    <!-- ========================================================= -->
+    <!-- ① 히어로 섹션 (메인 배너) -->
+    <!-- ========================================================= -->
+    <section id="hero" class="relative overflow-hidden border-b border-zinc-800/80 py-20 sm:py-28 lg:py-36">
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(153,27,27,0.18),transparent_65%)]"></div>
+      <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+        <h1 id="hero-title" class="font-serif text-3xl font-black tracking-tight text-parchment sm:text-5xl lg:text-6xl">
+          은곡<span class="text-red-600">(隱谷)</span>: 돌아갈 수 없는 마을
+        </h1>
+
+        <p class="mx-auto mt-6 max-w-2xl font-serif text-lg italic leading-relaxed text-red-200/90 sm:text-2xl">
+          “출구 없는 안개 속 순환하는 덫. 해가 지면 문을 열지 마세요.”
+        </p>
+
+        <div class="mx-auto mt-8 max-w-2xl rounded-lg border border-zinc-800 bg-woodstone/80 p-5 text-sm leading-7 text-zinc-300 shadow-2xl backdrop-blur-sm sm:p-6 sm:text-base">
+          <p id="hero-summary">
+            외부와 모든 통신(스마트폰·인터넷·GPS)이 끊긴 산골 마을.
+            오후 6시 일몰 사이렌이 울리면 인간의 얼굴을 뒤집어쓴 <span class="font-semibold text-red-400">‘그것들’</span>의 사냥이 시작된다.
+          </p>
+        </div>
+
+        <!-- Quick Status Indicators -->
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-3 text-xs text-zinc-400 sm:gap-5">
+          <span class="flex items-center gap-2 rounded border border-zinc-800 bg-woodstone px-3 py-1.5">
+            <span class="text-red-500">✕</span> GPS / 기지국 신호 없음
+          </span>
+          <span class="flex items-center gap-2 rounded border border-zinc-800 bg-woodstone px-3 py-1.5">
+            <span class="text-red-500">⚑</span> 일몰 통금 18:00 정각
+          </span>
+          <span class="flex items-center gap-2 rounded border border-zinc-800 bg-woodstone px-3 py-1.5">
+            <span class="text-red-500">◈</span> 유효 결계: 불 · 붉은 부적
+          </span>
+        </div>
+
+        <div class="mt-10 flex flex-wrap justify-center gap-4">
+          <a href="#lore" class="rounded bg-talisman px-6 py-3 text-sm font-semibold tracking-wide text-white shadow-lg shadow-red-950/50 transition hover:bg-blood">
+            생존 지침서 열람하기
+          </a>
+          <a href="#characters" class="rounded border border-zinc-700 bg-woodstone px-6 py-3 text-sm font-semibold tracking-wide text-parchment transition hover:border-red-700 hover:text-red-300">
+            생존자 파일 확인
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ② 세계관 & 생존 규칙 (Lore & Survival Rules) -->
+    <!-- ========================================================= -->
+    <section id="lore" class="border-b border-zinc-800/80 py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 border-l-4 border-blood pl-4">
+          <span class="text-xs font-semibold tracking-[0.25em] text-red-400 uppercase">Section 02 · Investigation Dossier</span>
+          <h2 class="mt-1 font-serif text-2xl font-bold text-parchment sm:text-4xl">세계관 &amp; 생존 규칙</h2>
+          <p class="mt-2 text-sm text-zinc-400">안개에 갇힌 산골 마을 은곡의 기이한 물리 법칙과 목숨을 부지하기 위한 절대 수칙.</p>
+        </div>
+
+        <!-- Core Setting 2 Columns -->
+        <div class="grid gap-6 md:grid-cols-2">
+          <article class="night-shift-card rounded-xl border border-zinc-800 bg-woodstone p-6 shadow-xl">
+            <div class="mb-3 flex items-center justify-between">
+              <span class="talisman-badge rounded px-2.5 py-0.5 text-[11px] font-semibold text-red-300">기현상 보고서 01</span>
+              <span class="font-mono text-xs text-zinc-500">FILE #EG-01</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-parchment">폐쇄 공간 설정: 안개 낀 순환 도로</h3>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-300">
+              마을 밖으로 탈출하려 차를 몰거나 걸어 나가면, 짙은 안개 속에서 나침반이 미친 듯이 회전하며 고장 나고 결국 마을 입구의 <strong class="text-red-300">‘녹슨 이정표’</strong> 앞으로 되돌아오게 됩니다.
+              스마트폰·인터넷·GPS는 완전히 불통이며, 마을 내부에서만 구형 주파수 무전기만이 간신히 작동합니다.
+            </p>
+          </article>
+
+          <article class="night-shift-card rounded-xl border border-zinc-800 bg-woodstone p-6 shadow-xl">
+            <div class="mb-3 flex items-center justify-between">
+              <span class="talisman-badge rounded px-2.5 py-0.5 text-[11px] font-semibold text-red-300">위협 개체 보고서 02</span>
+              <span class="font-mono text-xs text-zinc-500">FILE #EG-02</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-parchment">붉은 부적과 ‘그것들’</h3>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-300">
+              낮 시간 동안 땅굴이나 어두운 지하에 숨어 지내다, <strong class="text-red-300">18:00 일몰 이후</strong> 인간—특히 당신이 그리워하는 가족이나 지인—의 목소리와 얼굴을 뒤집어쓰고 창문을 두드리는 기괴한 존재들입니다.
+              현대 화기나 칼날로는 막을 수 없으며, 오직 <strong class="text-red-300">불(화염)</strong>과 문에 붙은 <strong class="text-red-300">붉은 부적 결계</strong>만이 침입을 막아냅니다.
+            </p>
+          </article>
+        </div>
+
+        <!-- 4 Absolute Survival Rules -->
+        <div class="mt-12">
+          <h3 class="mb-5 flex items-center gap-2 font-serif text-xl font-bold text-parchment">
+            <span class="text-blood">❖</span> 은곡 절대 생존 규칙 4계명
+          </h3>
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="night-shift-card rounded-lg border border-red-900/40 bg-woodstone p-5 transition hover:border-blood/70">
+              <div class="font-serif text-2xl font-black text-red-600">01</div>
+              <h4 class="mt-2 font-serif text-base font-bold text-parchment">18:00 일몰 전 부적 건물 귀가</h4>
+              <p class="mt-2 text-xs leading-relaxed text-zinc-400">
+                해가 완전히 지기 전, 붉은 부적이 붙은 안전 가옥이나 지정 건물(보안관실·진료소·은빛 여관 등) 안으로 반드시 들어가 문을 잠그십시오.
+              </p>
+            </div>
+
+            <div class="night-shift-card rounded-lg border border-red-900/40 bg-woodstone p-5 transition hover:border-blood/70">
+              <div class="font-serif text-2xl font-black text-red-600">02</div>
+              <h4 class="mt-2 font-serif text-base font-bold text-parchment">밤 노크 응답 및 눈맞춤 금지</h4>
+              <p class="mt-2 text-xs leading-relaxed text-zinc-400">
+                일몰 후 문이나 창문을 두드리며 익숙한 이름을 부르더라도 절대 대답하거나 밖을 내다보지 마십시오. 눈이 마주치면 정신이 홀립니다.
+              </p>
+            </div>
+
+            <div class="night-shift-card rounded-lg border border-red-900/40 bg-woodstone p-5 transition hover:border-blood/70">
+              <div class="font-serif text-2xl font-black text-red-600">03</div>
+              <h4 class="mt-2 font-serif text-base font-bold text-parchment">암막 커튼 밀폐</h4>
+              <p class="mt-2 text-xs leading-relaxed text-zinc-400">
+                실내 불빛이 밖으로 새어 나가면 그것들의 표적이 됩니다. 해가 지기 직전 모든 창문의 두꺼운 암막 커튼을 빈틈없이 치십시오.
+              </p>
+            </div>
+
+            <div class="night-shift-card rounded-lg border border-red-900/40 bg-woodstone p-5 transition hover:border-blood/70">
+              <div class="font-serif text-2xl font-black text-red-600">04</div>
+              <h4 class="mt-2 font-serif text-base font-bold text-parchment">허가 없는 경계선 접근 금지</h4>
+              <p class="mt-2 text-xs leading-relaxed text-zinc-400">
+                보안관의 허가 없이 서쪽 숲 경계선이나 북쪽 언덕의 폐교회에 접근하지 마십시오. 낮에도 그곳의 땅굴 아래선 무언가가 도사립니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Special Phenomena -->
+        <div class="mt-12">
+          <h3 class="mb-5 flex items-center gap-2 font-serif text-xl font-bold text-parchment">
+            <span class="text-blood">❖</span> 은곡의 3대 특수 기현상
+          </h3>
+          <div class="grid gap-5 md:grid-cols-3">
+            <div class="night-shift-card rounded-xl border border-zinc-800 bg-woodstone/90 p-5">
+              <span class="text-[11px] font-semibold tracking-wider text-red-400">기현상 01 · 극한의 암흑</span>
+              <h4 class="mt-1.5 font-serif text-lg font-bold text-parchment">폭우와 디젤 발전기 정전</h4>
+              <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                거센 빗소리가 창밖의 긁는 소리를 삼켜버리는 밤, 동쪽 발전소가 멈추며 마을 전체가 촛불과 손전등에만 의존해야 하는 극한의 암흑이 찾아옵니다.
+              </p>
+            </div>
+
+            <div class="night-shift-card rounded-xl border border-zinc-800 bg-woodstone/90 p-5">
+              <span class="text-[11px] font-semibold tracking-wider text-red-400">기현상 02 · 결계 약화</span>
+              <h4 class="mt-1.5 font-serif text-lg font-bold text-parchment">그믐밤의 공명제</h4>
+              <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                달이 완전히 사라지는 그믐날, 버려진 교회의 종이 저절로 울리며 붉은 부적이 검붉게 물들고 괴물들의 환청이 두 배로 강해지는 가장 위험한 밤입니다.
+              </p>
+            </div>
+
+            <div class="night-shift-card rounded-xl border border-zinc-800 bg-woodstone/90 p-5">
+              <span class="text-[11px] font-semibold tracking-wider text-red-400">기현상 03 · 기적 혹은 함정</span>
+              <h4 class="mt-1.5 font-serif text-lg font-bold text-parchment">새벽 4시의 안개 균열</h4>
+              <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                극히 드물게 새벽 4시 정각, 서쪽 순환 도로 끝의 짙은 안개가 단 10분간 걷히며 바깥세상의 도로가 선명히 드러나는 기적 혹은 덫이 열립니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Time-based Space & Timeline (3-Step Interactive Tabs) -->
+        <div class="mt-14 rounded-xl border border-zinc-800 bg-woodstone p-6 sm:p-8">
+          <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span class="text-xs font-semibold tracking-widest text-red-400 uppercase">Chronology · 24H Cycle</span>
+              <h3 class="mt-1 font-serif text-xl font-bold text-parchment sm:text-2xl">시간대별 공간·타임라인</h3>
+            </div>
+            <p class="text-xs text-zinc-400">시간대 탭을 선택해 마을의 변화와 인물들의 반응을 확인하세요.</p>
+          </div>
+
+          <!-- Timeline Tabs -->
+          <div class="grid gap-2 sm:grid-cols-3" role="tablist">
+            <button
+              type="button"
+              onclick="selectTimeline('day')"
+              id="tab-timeline-day"
+              class="timeline-tab rounded-lg border border-red-700 bg-talisman/25 px-4 py-3 text-left transition"
+            >
+              <span class="block font-mono text-xs text-red-300">STEP 01 · 낮 ~ 17:29</span>
+              <span class="mt-0.5 block font-serif text-sm font-bold text-parchment">안개 낀 정적</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="selectTimeline('dusk')"
+              id="tab-timeline-dusk"
+              class="timeline-tab rounded-lg border border-zinc-800 bg-obsidian/70 px-4 py-3 text-left transition hover:border-zinc-700"
+            >
+              <span class="block font-mono text-xs text-zinc-400">STEP 02 · 17:30 ~ 17:59</span>
+              <span class="mt-0.5 block font-serif text-sm font-bold text-zinc-300">핏빛 하늘과 1차 예비 사이렌</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="selectTimeline('night')"
+              id="tab-timeline-night"
+              class="timeline-tab rounded-lg border border-zinc-800 bg-obsidian/70 px-4 py-3 text-left transition hover:border-zinc-700"
+            >
+              <span class="block font-mono text-xs text-zinc-400">STEP 03 · 18:00 ~ 05:59</span>
+              <span class="mt-0.5 block font-serif text-sm font-bold text-zinc-300">2차 본 사이렌과 암흑의 사냥</span>
+            </button>
+          </div>
+
+          <!-- Timeline Panels -->
+          <div class="mt-6 rounded-lg border border-zinc-800 bg-obsidian/80 p-5 sm:p-6">
+            <div id="panel-timeline-day" class="timeline-panel">
+              <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
+                <span class="rounded bg-zinc-800 px-2 py-0.5 font-mono text-zinc-200">낮 ~ 17:29</span>
+                <span>외부 통신 두절 · 기묘한 평화</span>
+              </div>
+              <h4 class="mt-3 font-serif text-lg font-bold text-parchment">[낮 ~ 17:29 | 안개 낀 정적]</h4>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-300">
+                외부 통신 두절 및 나침반 고장이 상시 지속되는 시간대입니다. 식량 배급, 양초와 부적 보충, 정보 탐문 등 생존과 자원 확보가 이루어지는 기묘한 평화가 유지됩니다.
+                인물들은 각자의 거점(보안관실, 진료소, 잡화점, 외곽 등)에서 일상적인 임무를 수행합니다.
+              </p>
+            </div>
+
+            <div id="panel-timeline-dusk" class="timeline-panel hidden">
+              <div class="flex flex-wrap items-center gap-2 text-xs text-amber-300">
+                <span class="rounded bg-amber-950/70 px-2 py-0.5 font-mono text-amber-200">17:30 ~ 17:59</span>
+                <span>17:50 중앙 망루 1차 예비 사이렌</span>
+              </div>
+              <h4 class="mt-3 font-serif text-lg font-bold text-amber-200">[일몰 임박 17:30 ~ 17:59 | 핏빛 하늘과 1차 예비 사이렌]</h4>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-300">
+                하늘이 불길한 핏빛으로 물들며 기온이 급강하합니다. <strong class="text-red-300">17:50 중앙 망루 1차 예비 사이렌</strong>이 울리면 마을의 공기가 순식간에 얼어붙습니다.
+                인물들은 하던 일을 모두 멈추고 극도로 예민해지며 당신에게 <em class="text-red-200">“해 지기 전에 당장 부적 안으로 들어가라”</em>고 강압적이고 다급하게 경고합니다.
+              </p>
+            </div>
+
+            <div id="panel-timeline-night" class="timeline-panel hidden">
+              <div class="flex flex-wrap items-center gap-2 text-xs text-red-400">
+                <span class="rounded bg-red-950 px-2 py-0.5 font-mono text-red-200">18:00 ~ 05:59</span>
+                <span>18:00 2차 본 사이렌 · 절대 통금</span>
+              </div>
+              <h4 class="mt-3 font-serif text-lg font-bold text-red-400">[일몰 18:00 ~ 심야 05:59 | 2차 본 사이렌과 암흑의 사냥]</h4>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-300">
+                <strong class="text-red-300">18:00 2차 본 사이렌</strong>과 함께 완벽한 암흑이 도래합니다. 실내 조명이 어두워지고, 창밖에서 손톱으로 유리를 긁는 소리·가족이나 지인의 목소리를 흉내 낸 괴물의 속삭임이 출몰합니다.
+                이 시간부터 현관문의 붉은 부적에서 미세한 붉은 기운이 감돌며 사냥꾼들의 접근을 막아냅니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Han Seojin's Old Investigation Notebook Memo -->
+        <div class="mt-14 flex justify-center">
+          <div class="relative w-full max-w-3xl rotate-[-0.4deg]">
+            <!-- Subtle Masking Tape Detail -->
+            <div class="pointer-events-none absolute -top-3 left-1/2 z-20 h-6 w-24 -translate-x-1/2 rotate-[1.5deg] bg-[#b8aa90]/55 shadow-sm backdrop-blur-[1px]"></div>
+
+            <div class="aged-memo relative border border-[#8e7d67]/40 px-7 py-9 sm:px-12 sm:py-11">
+              <div class="relative z-10 mb-5 flex items-center justify-between border-b border-[#7a6953]/35 pb-2.5">
+                <span class="font-serif text-xs font-bold tracking-widest text-[#524231]">한서진의 낡은 수사 수첩</span>
+                <span class="font-mono text-[11px] tracking-wider text-[#7f1d1d]">CASE NOTE · EUNGOK</span>
+              </div>
+
+              <p class="relative z-10 font-hand text-[23px] leading-[1.68] tracking-wide text-[#1f1a15] sm:text-[26px]">
+                ※ 절대 잊지 말 것 — ‘그것들’ 관찰 기록:<br />
+                본모습은 핏기 없이 창백한 피부에 검게 패인 눈구멍, 날카로운 이빨이 가득한 찢어진 입, 다양한 복장을 하고 있다.
+                낮엔 숲 땅굴이나 폐교회 지하에서 잠들지만, 해가 지면(18:00 이후) 그리운 가족이나 지인의 얼굴·목소리를 뒤집어쓰고 창문을 두드린다.
+                <span class="red-ink-mark font-bold text-[#611010]">눈이 마주치면 정신이 홀려 제 손으로 문을 열게 되고, 그 순간 기괴한 본색을 드러낸다.</span>
+                총도, 칼도 전부 소용없다. 늦출 뿐 죽이지 못한다.
+                <span class="red-ink-mark font-bold text-[#6e1313]">오직 불(화염)과 붉은 부적 결계만이 막을 수 있다.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ③ 등장인물 프로필 (Characters) -->
+    <!-- ========================================================= -->
+    <section id="characters" class="border-b border-zinc-800/80 py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 border-l-4 border-blood pl-4">
+          <span class="text-xs font-semibold tracking-[0.25em] text-red-400 uppercase">Section 03 · Target &amp; Ally Dossiers</span>
+          <h2 class="mt-1 font-serif text-2xl font-bold text-parchment sm:text-4xl">등장인물 프로필</h2>
+          <p class="mt-2 text-sm text-zinc-400">안개 속 마을에서 당신의 생사를 쥔 네 명의 남자, 그리고 이 마을을 채우는 생존자들.</p>
+        </div>
+
+        <!-- 4 Main Characters Grid -->
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Character 1: Han Seojin -->
+          <article class="night-shift-card flex flex-col overflow-hidden rounded-xl border border-zinc-800 bg-woodstone shadow-xl transition hover:border-red-900/70">
+            <div class="relative aspect-[3/4] w-full overflow-hidden bg-zinc-950">
+              <img
+                src="han_seojin.png"
+                alt="한서진 초상화"
+                class="h-full w-full object-cover object-top transition duration-500 hover:scale-105"
+                onerror="handlePortraitError(this, '한서진', '보안관 · 41세', 'han_seojin.png')"
+              />
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-woodstone via-woodstone/60 to-transparent"></div>
+              <span class="absolute top-3 left-3 rounded border border-red-800/70 bg-obsidian/85 px-2.5 py-0.5 text-[11px] font-semibold text-red-300">
+                보안관
+              </span>
+            </div>
+
+            <div class="flex flex-1 flex-col p-5">
+              <div class="flex items-baseline justify-between">
+                <h3 class="font-serif text-xl font-bold text-parchment">한서진</h3>
+                <span class="font-mono text-xs text-zinc-400">41세 · ISTJ · 188cm</span>
+              </div>
+              <blockquote class="mt-3 border-l-2 border-talisman pl-3 font-serif text-xs italic leading-relaxed text-red-200/90">
+                “해 지기 전에 문 잠가. 내 규칙 밖으로 절대 나가지 마.”
+              </blockquote>
+              <p class="mt-3 flex-1 text-xs leading-relaxed text-zinc-400">
+                7년 차 마을 최고 생존자이자 절대적 방패. 거친 턱수염과 짙은 다크서클, 무뚝뚝하고 건조한 말투 뒤에 낡은 죄책감과 병적인 과보호를 숨긴 통제자.
+              </p>
+
+              <!-- Hidden Romance Route Toggle -->
+              <div class="mt-4 border-t border-zinc-800 pt-3">
+                <button
+                  type="button"
+                  onclick="toggleRomance(this)"
+                  class="flex w-full items-center justify-between rounded border border-talisman/50 bg-talisman/15 px-3 py-2 text-xs font-semibold text-red-300 transition hover:bg-talisman/30"
+                >
+                  <span>🗝 로맨스 루트 열람</span>
+                  <span class="text-[10px]">클릭하여 확인 ▾</span>
+                </button>
+                <div class="hidden mt-2.5 rounded border border-red-900/40 bg-obsidian/90 p-3 text-xs leading-relaxed text-red-100/90">
+                  <strong class="block text-red-400">[감금형 과보호]</strong>
+                  당신을 안전한 안에 가두고 훈육하듯 통제하며, 당신을 살리기 위해서라면 자기 목숨쯤은 내던지는 묵직하고 헌신적인 순애.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Character 2: Kang Taeo -->
+          <article class="night-shift-card flex flex-col overflow-hidden rounded-xl border border-zinc-800 bg-woodstone shadow-xl transition hover:border-red-900/70">
+            <div class="relative aspect-[3/4] w-full overflow-hidden bg-zinc-950">
+              <img
+                src="kang_taeo.png"
+                alt="강태오 초상화"
+                class="h-full w-full object-cover object-top transition duration-500 hover:scale-105"
+                onerror="handlePortraitError(this, '강태오', '부보안관 · 26세', 'kang_taeo.png')"
+              />
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-woodstone via-woodstone/60 to-transparent"></div>
+              <span class="absolute top-3 left-3 rounded border border-red-800/70 bg-obsidian/85 px-2.5 py-0.5 text-[11px] font-semibold text-red-300">
+                부보안관
+              </span>
+            </div>
+
+            <div class="flex flex-1 flex-col p-5">
+              <div class="flex items-baseline justify-between">
+                <h3 class="font-serif text-xl font-bold text-parchment">강태오</h3>
+                <span class="font-mono text-xs text-zinc-400">26세 · ESFJ · 183cm</span>
+              </div>
+              <blockquote class="mt-3 border-l-2 border-talisman pl-3 font-serif text-xs italic leading-relaxed text-red-200/90">
+                “무서우면 제 손 잡으세요. 밤새 문 앞 지킬게요, 절대 안 떠나요.”
+              </blockquote>
+              <p class="mt-3 flex-1 text-xs leading-relaxed text-zinc-400">
+                순한 눈매와 다부진 체격의 젊은 부보안관. 밤의 기괴한 소리에 눈물을 글썽이면서도 당신 앞을 가로막지만, 빼앗길 위기가 오면 서늘하게 돌변하는 위태로운 헌신.
+              </p>
+
+              <!-- Hidden Romance Route Toggle -->
+              <div class="mt-4 border-t border-zinc-800 pt-3">
+                <button
+                  type="button"
+                  onclick="toggleRomance(this)"
+                  class="flex w-full items-center justify-between rounded border border-talisman/50 bg-talisman/15 px-3 py-2 text-xs font-semibold text-red-300 transition hover:bg-talisman/30"
+                >
+                  <span>🗝 로맨스 루트 열람</span>
+                  <span class="text-[10px]">클릭하여 확인 ▾</span>
+                </button>
+                <div class="hidden mt-2.5 rounded border border-red-900/40 bg-obsidian/90 p-3 text-xs leading-relaxed text-red-100/90">
+                  <strong class="block text-red-400">[맹목적 숭배와 구속]</strong>
+                  당신에게 온전히 헌신하다가도, 잃을 것 같으면 울면서 당신의 손목을 묶어둘 수 있는 위태로운 순애.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Character 3: Yoon Jaeha -->
+          <article class="night-shift-card flex flex-col overflow-hidden rounded-xl border border-zinc-800 bg-woodstone shadow-xl transition hover:border-red-900/70">
+            <div class="relative aspect-[3/4] w-full overflow-hidden bg-zinc-950">
+              <img
+                src="yoon_jaeha.png"
+                alt="윤재하 초상화"
+                class="h-full w-full object-cover object-top transition duration-500 hover:scale-105"
+                onerror="handlePortraitError(this, '윤재하', '마을의 유일한 의사 · 29세', 'yoon_jaeha.png')"
+              />
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-woodstone via-woodstone/60 to-transparent"></div>
+              <span class="absolute top-3 left-3 rounded border border-red-800/70 bg-obsidian/85 px-2.5 py-0.5 text-[11px] font-semibold text-red-300">
+                유일한 의사
+              </span>
+            </div>
+
+            <div class="flex flex-1 flex-col p-5">
+              <div class="flex items-baseline justify-between">
+                <h3 class="font-serif text-xl font-bold text-parchment">윤재하</h3>
+                <span class="font-mono text-xs text-zinc-400">29세 · INTJ · 179cm</span>
+              </div>
+              <blockquote class="mt-3 border-l-2 border-talisman pl-3 font-serif text-xs italic leading-relaxed text-red-200/90">
+                “아프면 참지 말고 바로 와요. 특히 당신 상처는 내가 직접 봐야겠으니까.”
+              </blockquote>
+              <p class="mt-3 flex-1 text-xs leading-relaxed text-zinc-400">
+                창백한 피부와 은테 안경, 피 얼룩이 묻은 가운의 의사. 늘 온화하게 웃으며 다정한 손길로 보살피지만, 그 이면에 당신을 길들이려는 계산을 숨긴 인물.
+              </p>
+
+              <!-- Hidden Romance Route Toggle -->
+              <div class="mt-4 border-t border-zinc-800 pt-3">
+                <button
+                  type="button"
+                  onclick="toggleRomance(this)"
+                  class="flex w-full items-center justify-between rounded border border-talisman/50 bg-talisman/15 px-3 py-2 text-xs font-semibold text-red-300 transition hover:bg-talisman/30"
+                >
+                  <span>🗝 로맨스 루트 열람</span>
+                  <span class="text-[10px]">클릭하여 확인 ▾</span>
+                </button>
+                <div class="hidden mt-2.5 rounded border border-red-900/40 bg-obsidian/90 p-3 text-xs leading-relaxed text-red-100/90">
+                  <strong class="block text-red-400">[사육형 조율]</strong>
+                  당신이 자신에게 의지하도록 약물과 다정한 손길로 길들이며, 당신을 세상에서 가장 완벽한 ‘나만의 것’으로 보존하려는 지독함.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Character 4: Cha Doyun -->
+          <article class="night-shift-card flex flex-col overflow-hidden rounded-xl border border-zinc-800 bg-woodstone shadow-xl transition hover:border-red-900/70">
+            <div class="relative aspect-[3/4] w-full overflow-hidden bg-zinc-950">
+              <img
+                src="cha_doyun.png"
+                alt="차도윤 초상화"
+                class="h-full w-full object-cover object-top transition duration-500 hover:scale-105"
+                onerror="handlePortraitError(this, '차도윤', '은둔형 아웃사이더 · 32세', 'cha_doyun.png')"
+              />
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-woodstone via-woodstone/60 to-transparent"></div>
+              <span class="absolute top-3 left-3 rounded border border-red-800/70 bg-obsidian/85 px-2.5 py-0.5 text-[11px] font-semibold text-red-300">
+                아웃사이더
+              </span>
+            </div>
+
+            <div class="flex flex-1 flex-col p-5">
+              <div class="flex items-baseline justify-between">
+                <h3 class="font-serif text-xl font-bold text-parchment">차도윤</h3>
+                <span class="font-mono text-xs text-zinc-400">32세 · ISTP · 186cm</span>
+              </div>
+              <blockquote class="mt-3 border-l-2 border-talisman pl-3 font-serif text-xs italic leading-relaxed text-red-200/90">
+                “저 멍청한 규칙들 믿다간 다 죽어. 진짜 사는 법은 내가 알려줄게.”
+              </blockquote>
+              <p class="mt-3 flex-1 text-xs leading-relaxed text-zinc-400">
+                낡은 야상과 검은 터틀넥, 길게 묶은 흑발의 이단아. 보안관의 통제를 비웃으며 서쪽 외곽 폐오두막에 홀로 은둔한 채, 당신 주변을 맴돌며 위험한 해방감을 속삭이는 남자.
+              </p>
+
+              <!-- Hidden Romance Route Toggle -->
+              <div class="mt-4 border-t border-zinc-800 pt-3">
+                <button
+                  type="button"
+                  onclick="toggleRomance(this)"
+                  class="flex w-full items-center justify-between rounded border border-talisman/50 bg-talisman/15 px-3 py-2 text-xs font-semibold text-red-300 transition hover:bg-talisman/30"
+                >
+                  <span>🗝 로맨스 루트 열람</span>
+                  <span class="text-[10px]">클릭하여 확인 ▾</span>
+                </button>
+                <div class="hidden mt-2.5 rounded border border-red-900/40 bg-obsidian/90 p-3 text-xs leading-relaxed text-red-100/90">
+                  <strong class="block text-red-400">[운명론적 족쇄]</strong>
+                  탈출구마저 당신 곁에 남기 위해 포기한 채, 이 지옥 같은 마을에서 당신의 유일한 공범이자 영원한 족쇄가 되기를 자처한다.
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 4-Person Relationship Dynamics Board -->
+        <div class="mt-14 rounded-xl border border-zinc-800 bg-woodstone p-6 sm:p-8">
+          <div class="mb-6 flex flex-col justify-between gap-3 border-b border-zinc-800 pb-4 sm:flex-row sm:items-end">
+            <div>
+              <span class="text-xs font-semibold tracking-widest text-red-400 uppercase">Tension Matrix · 1~7 Years Entanglement</span>
+              <h3 class="mt-1 font-serif text-xl font-bold text-parchment sm:text-2xl">4인 관계 역학 보드</h3>
+            </div>
+            <p class="max-w-xl text-xs leading-relaxed text-zinc-400">
+              네 사람 모두 이 폐쇄된 마을에서 <strong class="text-zinc-200">1년~7년째</strong> 부딪히며 서로의 성향과 치부를 꿰뚫고 있는 구면 사이입니다. 당신의 등장으로 팽팽한 균열이 시작됩니다.
+            </p>
+          </div>
+
+          <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <!-- Pair 1 -->
+            <div class="rounded-lg border border-zinc-800 bg-obsidian/80 p-4">
+              <div class="flex items-center justify-between border-b border-zinc-800 pb-2.5">
+                <span class="font-serif text-sm font-bold text-parchment">한서진 ↔ 강태오</span>
+                <span class="rounded bg-red-950/80 px-2 py-0.5 text-[11px] font-semibold text-red-300">[통제 vs 반항]</span>
+              </div>
+              <p class="mt-2.5 text-xs leading-relaxed text-zinc-400">
+                서진은 태오의 무른 태도가 신입인 당신을 위험에 빠뜨린다 경고하고, 태오는 서진의 억압에서 당신을 몰래 숨기려 듭니다.
+              </p>
+            </div>
+
+            <!-- Pair 2 -->
+            <div class="rounded-lg border border-zinc-800 bg-obsidian/80 p-4">
+              <div class="flex items-center justify-between border-b border-zinc-800 pb-2.5">
+                <span class="font-serif text-sm font-bold text-parchment">한서진 ↔ 차도윤</span>
+                <span class="rounded bg-red-950/80 px-2 py-0.5 text-[11px] font-semibold text-red-300">[질서 vs 무법]</span>
+              </div>
+              <p class="mt-2.5 text-xs leading-relaxed text-zinc-400">
+                과거 탈출 시도 중 동료를 잃은 악연. 도윤이 당신에게 접근하면 서진의 통제 욕구가 폭발하며, 도윤은 뼈아픈 말로 서진의 급소를 찌릅니다.
+              </p>
+            </div>
+
+            <!-- Pair 3 -->
+            <div class="rounded-lg border border-zinc-800 bg-obsidian/80 p-4">
+              <div class="flex items-center justify-between border-b border-zinc-800 pb-2.5">
+                <span class="font-serif text-sm font-bold text-parchment">윤재하 ↔ 강태오</span>
+                <span class="rounded bg-red-950/80 px-2 py-0.5 text-[11px] font-semibold text-red-300">[비밀 vs 순수]</span>
+              </div>
+              <p class="mt-2.5 text-xs leading-relaxed text-zinc-400">
+                재하의 ‘특별한 약’과 은밀한 편애를 목격한 태오가 순수한 척 탐문하며 경계하지만, 재하는 <em>“태오 씨는 환자가 아니잖아요”</em>라며 서늘하게 밀어냅니다.
+              </p>
+            </div>
+
+            <!-- Pair 4 -->
+            <div class="rounded-lg border border-zinc-800 bg-obsidian/80 p-4">
+              <div class="flex items-center justify-between border-b border-zinc-800 pb-2.5">
+                <span class="font-serif text-sm font-bold text-parchment">윤재하 ↔ 한서진</span>
+                <span class="rounded bg-red-950/80 px-2 py-0.5 text-[11px] font-semibold text-red-300">[협력 vs 불신]</span>
+              </div>
+              <p class="mt-2.5 text-xs leading-relaxed text-zinc-400">
+                낮에는 마을 유지를 위해 협력하지만, 서진은 재하의 기이한 차분함과 약품 소모량을 의심하고 재하 역시 서진이 숨기는 무언가를 눈치채고 있습니다.
+              </p>
+            </div>
+
+            <!-- Pair 5 -->
+            <div class="rounded-lg border border-zinc-800 bg-obsidian/80 p-4 md:col-span-2 lg:col-span-2">
+              <div class="flex items-center justify-between border-b border-zinc-800 pb-2.5">
+                <span class="font-serif text-sm font-bold text-parchment">윤재하 ↔ 차도윤</span>
+                <span class="rounded bg-red-950/80 px-2 py-0.5 text-[11px] font-semibold text-red-300">[은밀한 거래]</span>
+              </div>
+              <p class="mt-2.5 text-xs leading-relaxed text-zinc-400">
+                숲에서 구한 약초·괴물의 흔적과 진통제·마을 정보를 교환하는 은밀한 공생 관계. 서로의 필요에 의해 묵인하면서도, 당신을 사이에 두고 미묘한 신경전을 벌입니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Other Survivors of Eungok (3 Compact NPC Cards) -->
+        <div class="mt-12">
+          <h3 class="mb-5 flex items-center gap-2 font-serif text-xl font-bold text-parchment">
+            <span class="text-blood">❖</span> 은곡의 다른 생존자들 (조연 NPC)
+          </h3>
+          <div class="grid gap-4 md:grid-cols-3">
+            <div class="rounded-lg border border-zinc-800 bg-woodstone p-5">
+              <div class="flex items-center justify-between">
+                <h4 class="font-serif text-base font-bold text-parchment">박순자</h4>
+                <span class="text-xs text-zinc-400">62세 · 식당 ‘녹슨 종’ 주인</span>
+              </div>
+              <p class="mt-2.5 text-xs leading-relaxed text-zinc-400">
+                8년째 마을을 지킨 최고참 주민. 투박한 잔소리 속에 마을의 옛 소문과 과거 비극의 단서를 쥐고 있는 정보통입니다.
+              </p>
+            </div>
+
+            <div class="rounded-lg border border-zinc-800 bg-woodstone p-5">
+              <div class="flex items-center justify-between">
+                <h4 class="font-serif text-base font-bold text-parchment">최민혁</h4>
+                <span class="text-xs text-zinc-400">34세 · 은빛 여관 302호 거주</span>
+              </div>
+              <p class="mt-2.5 text-xs leading-relaxed text-zinc-400">
+                2년 전 진입한 생존자. 장기 고립과 밤의 환청으로 신경이 극도로 쇠약해져 보안관의 통제에 반발하며 위기를 부르는 변수입니다.
+              </p>
+            </div>
+
+            <div class="rounded-lg border border-zinc-800 bg-woodstone p-5">
+              <div class="flex items-center justify-between">
+                <h4 class="font-serif text-base font-bold text-parchment">서지안</h4>
+                <span class="text-xs text-zinc-400">27세 · 잡화점 &amp; 물자 관리인</span>
+              </div>
+              <p class="mt-2.5 text-xs leading-relaxed text-zinc-400">
+                4년 전 진입. 무표정한 얼굴로 양초와 부적을 배급하며, 마을 내 약품과 물자의 수상한 흐름을 장부로 지켜보는 조용한 목격자입니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ④ 마을 지도 & 공간 내부 안내 (Village Map & Locations) -->
+    <!-- ========================================================= -->
+    <section id="map" class="border-b border-zinc-800/80 py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 border-l-4 border-blood pl-4">
+          <span class="text-xs font-semibold tracking-[0.25em] text-red-400 uppercase">Section 04 · Cartography &amp; Blueprints</span>
+          <h2 class="mt-1 font-serif text-2xl font-bold text-parchment sm:text-4xl">마을 지도 &amp; 공간 내부 안내</h2>
+          <p class="mt-2 text-sm text-zinc-400">지도를 클릭하면 크게 확대해 살필 수 있습니다. 각 구역 탭에서 건물 층별 내부 구조를 확인하세요.</p>
+        </div>
+
+        <!-- Map Viewer -->
+        <div class="rounded-xl border border-zinc-800 bg-woodstone p-4 sm:p-6">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex gap-2">
+              <button
+                type="button"
+                id="btn-map-memo"
+                onclick="switchMapImage('memo')"
+                class="rounded border border-red-700 bg-talisman px-3.5 py-2 text-xs font-semibold text-white transition"
+              >
+                생존자 메모 지도 (map_memo.png)
+              </button>
+              <button
+                type="button"
+                id="btn-map-clean"
+                onclick="switchMapImage('clean')"
+                class="rounded border border-zinc-700 bg-obsidian px-3.5 py-2 text-xs font-semibold text-zinc-300 transition hover:border-zinc-500"
+              >
+                원본 지도 (map_clean.png)
+              </button>
+            </div>
+            <button
+              type="button"
+              onclick="openMapModal()"
+              class="flex items-center gap-1.5 rounded border border-zinc-700 bg-obsidian px-3 py-1.5 text-xs text-zinc-300 transition hover:border-red-700 hover:text-red-300"
+            >
+              <span>🔍</span> 전체 화면 확대
+            </button>
+          </div>
+
+          <div
+            onclick="openMapModal()"
+            class="group relative flex min-h-[280px] cursor-zoom-in items-center justify-center overflow-hidden rounded-lg border border-zinc-800 bg-obsidian sm:min-h-[420px]"
+          >
+            <img
+              id="village-map-img"
+              src="map_memo.png"
+              alt="은곡 마을 생존자 메모 지도"
+              class="max-h-[540px] w-full object-contain transition duration-300 group-hover:scale-[1.01]"
+              onerror="handleMapError(this)"
+            />
+            <div id="map-fallback-ui" class="hidden w-full max-w-2xl p-8 text-center">
+              <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-red-800/70 bg-red-950/40 text-red-400">
+                🗺
+              </div>
+              <p class="font-serif text-base font-bold text-parchment" id="map-fallback-title">생존자 메모 지도 (map_memo.png)</p>
+              <p class="mt-2 text-xs leading-relaxed text-zinc-400">
+                동일한 폴더에 <code class="rounded bg-zinc-800 px-1.5 py-0.5 text-red-300">map_memo.png</code> 및
+                <code class="rounded bg-zinc-800 px-1.5 py-0.5 text-red-300">map_clean.png</code> 파일을 업로드하면 이 영역에 지도가 출력됩니다.
+              </p>
+            </div>
+            <span class="pointer-events-none absolute bottom-3 right-3 rounded bg-black/75 px-2.5 py-1 text-[11px] text-zinc-300 opacity-80">
+              클릭하여 크게 보기
+            </span>
+          </div>
+        </div>
+
+        <!-- 3 Zones Tabs -->
+        <div class="mt-10">
+          <div class="flex flex-wrap gap-2 border-b border-zinc-800 pb-3">
+            <button
+              type="button"
+              id="zone-tab-central"
+              onclick="selectZone('central')"
+              class="zone-tab rounded-lg border border-red-700 bg-talisman/25 px-4 py-2.5 text-xs font-bold text-red-200 transition sm:text-sm"
+            >
+              중앙 구역 (마을 광장)
+            </button>
+            <button
+              type="button"
+              id="zone-tab-east"
+              onclick="selectZone('east')"
+              class="zone-tab rounded-lg border border-zinc-800 bg-woodstone px-4 py-2.5 text-xs font-bold text-zinc-400 transition hover:text-zinc-200 sm:text-sm"
+            >
+              동쪽 구역 (주거 및 생활)
+            </button>
+            <button
+              type="button"
+              id="zone-tab-west"
+              onclick="selectZone('west')"
+              class="zone-tab rounded-lg border border-zinc-800 bg-woodstone px-4 py-2.5 text-xs font-bold text-zinc-400 transition hover:text-zinc-200 sm:text-sm"
+            >
+              서·북쪽 외곽 (금역)
+            </button>
+          </div>
+
+          <!-- Zone 1: Central -->
+          <div id="zone-panel-central" class="zone-panel mt-6 grid gap-5 md:grid-cols-3">
+            <div class="rounded-xl border border-zinc-800 bg-woodstone p-5">
+              <div class="mb-2 flex items-center justify-between">
+                <h3 class="font-serif text-lg font-bold text-parchment">보안관실</h3>
+                <span class="rounded bg-red-950/70 px-2 py-0.5 text-[11px] text-red-300">부적 결계</span>
+              </div>
+              <ul class="mt-3 space-y-2.5 text-xs leading-relaxed text-zinc-300">
+                <li><strong class="text-red-300">1층:</strong> 민원 데스크 · 무기고 · 유치장 · 한서진의 집무실</li>
+                <li><strong class="text-red-300">2층:</strong> 숙직실(강태오/한서진 대기 공간) · 옥상 망루</li>
+              </ul>
+            </div>
+
+            <div class="rounded-xl border border-zinc-800 bg-woodstone p-5">
+              <div class="mb-2 flex items-center justify-between">
+                <h3 class="font-serif text-lg font-bold text-parchment">은곡 진료소</h3>
+                <span class="rounded bg-red-950/70 px-2 py-0.5 text-[11px] text-red-300">부적 결계</span>
+              </div>
+              <ul class="mt-3 space-y-2.5 text-xs leading-relaxed text-zinc-300">
+                <li><strong class="text-red-300">1층:</strong> 접수처 · 외래 진료실 · 약제실 · 입원실</li>
+                <li><strong class="text-red-300">지하 1층:</strong> 출입 통제 구역 (윤재하 외 절대 출입 금지)</li>
+              </ul>
+            </div>
+
+            <div class="rounded-xl border border-zinc-800 bg-woodstone p-5">
+              <div class="mb-2 flex items-center justify-between">
+                <h3 class="font-serif text-lg font-bold text-parchment">시계탑 망루 &amp; 붉은 우체통</h3>
+                <span class="rounded bg-zinc-800 px-2 py-0.5 text-[11px] text-zinc-300">광장 중심</span>
+              </div>
+              <p class="mt-3 text-xs leading-relaxed text-zinc-300">
+                마을 정중앙을 지키는 낡은 시계탑과 붉은 우체통. 매일 17:50 예비 사이렌과 <strong class="text-red-300">18:00 일몰 본 사이렌</strong>이 울리는 발령지입니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- Zone 2: East -->
+          <div id="zone-panel-east" class="zone-panel hidden mt-6 grid gap-5 md:grid-cols-3">
+            <div class="rounded-xl border border-zinc-800 bg-woodstone p-5">
+              <div class="mb-2 flex items-center justify-between">
+                <h3 class="font-serif text-lg font-bold text-parchment">은빛 여관</h3>
+                <span class="rounded bg-red-950/70 px-2 py-0.5 text-[11px] text-red-300">거주 거점</span>
+              </div>
+              <ul class="mt-3 space-y-2.5 text-xs leading-relaxed text-zinc-300">
+                <li><strong class="text-red-300">1층:</strong> 로비 · 현관 대형 붉은 부적</li>
+                <li><strong class="text-red-300">2층:</strong> 201~205호 (유저의 방: <strong class="text-parchment underline">203호</strong>)</li>
+                <li><strong class="text-red-300">3층:</strong> 301~305호 (302호 최민혁 거주)</li>
+              </ul>
+            </div>
+
+            <div class="rounded-xl border border-zinc-800 bg-woodstone p-5">
+              <div class="mb-2 flex items-center justify-between">
+                <h3 class="font-serif text-lg font-bold text-parchment">공동 식당 ‘녹슨 종’</h3>
+                <span class="rounded bg-zinc-800 px-2 py-0.5 text-[11px] text-zinc-300">생활 시설</span>
+              </div>
+              <p class="mt-3 text-xs leading-relaxed text-zinc-300">
+                박순자 씨가 운영하는 마을의 공동 식당. 하루 두 끼 배급이 이루어지며 생존자들 사이의 소문과 옛 이야기가 공유되는 장소입니다.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-zinc-800 bg-woodstone p-5">
+              <div class="mb-2 flex items-center justify-between">
+                <h3 class="font-serif text-lg font-bold text-parchment">잡화점 &amp; 발전소</h3>
+                <span class="rounded bg-zinc-800 px-2 py-0.5 text-[11px] text-zinc-300">물자·전력</span>
+              </div>
+              <p class="mt-3 text-xs leading-relaxed text-zinc-300">
+                서지안이 관리하는 양초·부적·생필품 배급처와 마을 전력을 책임지는 노후 디젤 발전기 시설. 폭우 시 정전 위험이 가장 높은 구역입니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- Zone 3: West & North -->
+          <div id="zone-panel-west" class="zone-panel hidden mt-6 grid gap-5 md:grid-cols-3">
+            <div class="rounded-xl border border-red-900/40 bg-woodstone p-5">
+              <div class="mb-2 flex items-center justify-between">
+                <h3 class="font-serif text-lg font-bold text-parchment">버려진 교회</h3>
+                <span class="rounded bg-red-950 px-2 py-0.5 text-[11px] text-red-300">금역</span>
+              </div>
+              <p class="mt-3 text-xs leading-relaxed text-zinc-300">
+                북쪽 언덕 위에 자리한 폐허. 마을에 남은 붉은 부적의 기원이 깃든 장소이자, 그믐밤이면 종소리가 울려 퍼지는 불길한 공간입니다.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-red-900/40 bg-woodstone p-5">
+              <div class="mb-2 flex items-center justify-between">
+                <h3 class="font-serif text-lg font-bold text-parchment">차도윤의 폐오두막</h3>
+                <span class="rounded bg-red-950 px-2 py-0.5 text-[11px] text-red-300">서쪽 외곽</span>
+              </div>
+              <ul class="mt-3 space-y-2.5 text-xs leading-relaxed text-zinc-300">
+                <li><strong class="text-red-300">1층:</strong> 거실 · 무기 정비대 · 숲 지형도</li>
+                <li><strong class="text-red-300">다락방:</strong> 망원경 감시실 (마을 광장 조망 가능)</li>
+              </ul>
+            </div>
+
+            <div class="rounded-xl border border-red-900/40 bg-woodstone p-5">
+              <div class="mb-2 flex items-center justify-between">
+                <h3 class="font-serif text-lg font-bold text-parchment">안개 순환 도로 &amp; 숲 경계선</h3>
+                <span class="rounded bg-red-950 px-2 py-0.5 text-[11px] text-red-300">접근 금지</span>
+              </div>
+              <p class="mt-3 text-xs leading-relaxed text-zinc-300">
+                마을을 감싸고 끝없이 순환하는 도로와 깊은 침엽수림 경계. 낮에는 땅굴 아래 무언가가 잠들어 있으며, 해가 진 후엔 절대 발을 들이면 안 됩니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ⑤ 시작 설정 & 비밀 진입 힌트 (Story & Secret Hints) -->
+    <!-- ========================================================= -->
+    <section id="hints" class="border-b border-zinc-800/80 py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 border-l-4 border-blood pl-4">
+          <span class="text-xs font-semibold tracking-[0.25em] text-red-400 uppercase">Section 05 · Entry Routes &amp; Clues</span>
+          <h2 class="mt-1 font-serif text-2xl font-bold text-parchment sm:text-4xl">시작 설정 &amp; 비밀 진입 힌트</h2>
+          <p class="mt-2 text-sm text-zinc-400">첫 발을 내딛는 방식에 따라 마주치는 인물이 달라집니다. 스포일러 없는 단서들을 따라 각자의 비밀을 파헤쳐 보세요.</p>
+        </div>
+
+        <!-- 3 Starting Setup Cards -->
+        <div class="grid gap-6 md:grid-cols-3">
+          <div class="night-shift-card rounded-xl border border-zinc-800 bg-woodstone p-6">
+            <span class="inline-block rounded border border-red-800/60 bg-talisman/20 px-2.5 py-0.5 text-[11px] font-semibold text-red-300">시작 루트 01</span>
+            <h3 class="mt-3 font-serif text-lg font-bold text-parchment">[보안관 루트] 부적과 밤의 순찰자</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">
+              마을 정문으로 진입한 뒤 강태오·한서진의 통제와 보호 아래 생존 규칙을 배우며 시작하는 정석 루트입니다.
+            </p>
+          </div>
+
+          <div class="night-shift-card rounded-xl border border-zinc-800 bg-woodstone p-6">
+            <span class="inline-block rounded border border-red-800/60 bg-talisman/20 px-2.5 py-0.5 text-[11px] font-semibold text-red-300">시작 루트 02</span>
+            <h3 class="mt-3 font-serif text-lg font-bold text-parchment">[외곽·진료소 루트] 안개 속의 불청객</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">
+              서쪽 외곽 금역 샛길에서 헤매다 차도윤·윤재하에게 먼저 발각되어 은밀한 시선 아래 놓이는 위험한 루트입니다.
+            </p>
+          </div>
+
+          <div class="night-shift-card rounded-xl border border-zinc-800 bg-woodstone p-6">
+            <span class="inline-block rounded border border-zinc-700 bg-zinc-900 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-300">시작 루트 03</span>
+            <h3 class="mt-3 font-serif text-lg font-bold text-parchment">[자유 설정] 당신만의 첫발</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">
+              원하는 시간대, 진입 장소, 혹은 특정 인물과의 사전 접점을 직접 지정하여 자유롭게 이야기를 시작하는 커스텀 루트입니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- Secret Entry Hints (Accordion Cards) -->
+        <div class="mt-14">
+          <div class="mb-5 flex items-center justify-between">
+            <h3 class="flex items-center gap-2 font-serif text-xl font-bold text-parchment">
+              <span class="text-blood">❖</span> 비밀 진입 힌트 (스포일러 방지형 단서 가이드)
+            </h3>
+            <span class="hidden text-xs text-zinc-500 sm:inline">각 카드를 클릭하면 탐색 단서가 열립니다</span>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Hint 1 -->
+            <div class="accordion-item rounded-xl border border-zinc-800 bg-woodstone">
+              <button type="button" onclick="toggleAccordion(this)" class="flex w-full items-center justify-between px-5 py-4 text-left">
+                <div class="flex items-center gap-3">
+                  <span class="rounded bg-talisman/25 px-2 py-0.5 text-xs font-bold text-red-300">한서진 힌트</span>
+                  <span class="font-serif text-sm font-semibold text-parchment sm:text-base">잠긴 서랍과 멈춰버린 시간의 흔적</span>
+                </div>
+                <span class="accordion-chevron text-zinc-400 transition-transform duration-300">▾</span>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  <div class="border-t border-zinc-800/70 px-5 py-4 text-sm leading-relaxed text-zinc-400">
+                    보안관실 1층 집무실의 잠긴 책상 서랍, 그리고 7년 전 멈춰버린 동화 노트의 흔적을 주의 깊게 살펴보세요. 그가 왜 그토록 규칙에 집착하는지 실마리를 찾을 수 있습니다.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hint 2 -->
+            <div class="accordion-item rounded-xl border border-zinc-800 bg-woodstone">
+              <button type="button" onclick="toggleAccordion(this)" class="flex w-full items-center justify-between px-5 py-4 text-left">
+                <div class="flex items-center gap-3">
+                  <span class="rounded bg-talisman/25 px-2 py-0.5 text-xs font-bold text-red-300">강태오 힌트</span>
+                  <span class="font-serif text-sm font-semibold text-parchment sm:text-base">어둠 속 흔들리는 시선과 작은 약병</span>
+                </div>
+                <span class="accordion-chevron text-zinc-400 transition-transform duration-300">▾</span>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  <div class="border-t border-zinc-800/70 px-5 py-4 text-sm leading-relaxed text-zinc-400">
+                    심야 순찰 중 유독 창밖의 특정 목소리에 흔들리는 모습과, 남몰래 진료소 약제실에서 받아가는 작은 약병의 정체를 확인해 보세요.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hint 3 -->
+            <div class="accordion-item rounded-xl border border-zinc-800 bg-woodstone">
+              <button type="button" onclick="toggleAccordion(this)" class="flex w-full items-center justify-between px-5 py-4 text-left">
+                <div class="flex items-center gap-3">
+                  <span class="rounded bg-talisman/25 px-2 py-0.5 text-xs font-bold text-red-300">윤재하 힌트</span>
+                  <span class="font-serif text-sm font-semibold text-parchment sm:text-base">약제실 뒤편의 철문과 지하의 발소리</span>
+                </div>
+                <span class="accordion-chevron text-zinc-400 transition-transform duration-300">▾</span>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  <div class="border-t border-zinc-800/70 px-5 py-4 text-sm leading-relaxed text-zinc-400">
+                    진료소 1층 약제실 뒤편의 굳게 닫힌 철문, 그리고 밤마다 지하로 이어지는 서늘한 발소리의 이유를 추적할수록 그의 다정한 미소가 달라 보일 것입니다.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hint 4 -->
+            <div class="accordion-item rounded-xl border border-zinc-800 bg-woodstone">
+              <button type="button" onclick="toggleAccordion(this)" class="flex w-full items-center justify-between px-5 py-4 text-left">
+                <div class="flex items-center gap-3">
+                  <span class="rounded bg-talisman/25 px-2 py-0.5 text-xs font-bold text-red-300">차도윤 힌트</span>
+                  <span class="font-serif text-sm font-semibold text-parchment sm:text-base">부적 없는 오두막과 벽면의 지형도</span>
+                </div>
+                <span class="accordion-chevron text-zinc-400 transition-transform duration-300">▾</span>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  <div class="border-t border-zinc-800/70 px-5 py-4 text-sm leading-relaxed text-zinc-400">
+                    붉은 부적 없이도 홀로 밤을 버티는 폐오두막 주변의 기이한 기운과, 1층 벽면에 빼곡히 표시된 숲의 지형도를 자세히 들여다보세요.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ⑥ 추천 유저 설정 (Templates with Copy Button) -->
+    <!-- ========================================================= -->
+    <section id="templates" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 border-l-4 border-blood pl-4">
+          <span class="text-xs font-semibold tracking-[0.25em] text-red-400 uppercase">Section 06 · Persona Templates</span>
+          <h2 class="mt-1 font-serif text-2xl font-bold text-parchment sm:text-4xl">추천 유저 설정</h2>
+          <p class="mt-2 text-sm text-zinc-400">스토리챗 유저 프로필에 바로 붙여넣어 사용할 수 있는 4가지 추천 설정 템플릿입니다.</p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          <!-- Template A -->
+          <div class="night-shift-card flex flex-col justify-between rounded-xl border border-zinc-800 bg-woodstone p-6">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-serif text-lg font-bold text-red-300">[유형 A: 실종자 추적형]</h3>
+                <button
+                  type="button"
+                  onclick="copyTemplate('tpl-a')"
+                  class="shrink-0 rounded border border-zinc-700 bg-obsidian px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-red-700 hover:bg-talisman hover:text-white"
+                >
+                  복사하기
+                </button>
+              </div>
+              <pre id="tpl-a" class="mt-4 whitespace-pre-wrap rounded-lg border border-zinc-800/80 bg-obsidian/80 p-4 font-sans text-xs leading-relaxed text-zinc-300 sm:text-sm">[유형 A: 실종자 추적형]
+오래전 은곡 근처에서 사라진 지인의 마지막 흔적을 쫓아 산길에 들어선 외부인. 지인의 낡은 사진이나 유품을 지니고 있으며, 탈출보다 '사라진 사람의 진실'을 파헤치려는 의지가 강하다. 밤마다 창밖에서 들리는 익숙한 목소리에 가장 크게 흔들릴 수 있는 위험한 위치에 놓여 있다.</pre>
+            </div>
+          </div>
+
+          <!-- Template B -->
+          <div class="night-shift-card flex flex-col justify-between rounded-xl border border-zinc-800 bg-woodstone p-6">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-serif text-lg font-bold text-red-300">[유형 B: 현실 도피·방랑형]</h3>
+                <button
+                  type="button"
+                  onclick="copyTemplate('tpl-b')"
+                  class="shrink-0 rounded border border-zinc-700 bg-obsidian px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-red-700 hover:bg-talisman hover:text-white"
+                >
+                  복사하기
+                </button>
+              </div>
+              <pre id="tpl-b" class="mt-4 whitespace-pre-wrap rounded-lg border border-zinc-800/80 bg-obsidian/80 p-4 font-sans text-xs leading-relaxed text-zinc-300 sm:text-sm">[유형 B: 현실 도피·방랑형]
+지독한 현실에서 벗어나려 무작정 국도를 달리다 안개 속 순환 도로에 갇힌 이방인. 바깥세상에 돌아갈 미련이 옅어, 끔찍한 이 마을의 기이함과 인물들의 위험한 집착에 서서히 순응하거나 공범으로 빠져들기 쉬운 내면을 지녔다.</pre>
+            </div>
+          </div>
+
+          <!-- Template D -->
+          <div class="night-shift-card flex flex-col justify-between rounded-xl border border-zinc-800 bg-woodstone p-6">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-serif text-lg font-bold text-red-300">[유형 D: 특수 직업형]</h3>
+                <button
+                  type="button"
+                  onclick="copyTemplate('tpl-d')"
+                  class="shrink-0 rounded border border-zinc-700 bg-obsidian px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-red-700 hover:bg-talisman hover:text-white"
+                >
+                  복사하기
+                </button>
+              </div>
+              <pre id="tpl-d" class="mt-4 whitespace-pre-wrap rounded-lg border border-zinc-800/80 bg-obsidian/80 p-4 font-sans text-xs leading-relaxed text-zinc-300 sm:text-sm">[유형 D: 특수 직업형]
+야간 당직을 마치고 귀가하던 응급구조사(또는 프리랜서 사진작가/민속학 연구원)로, 폭우를 피해 우회 도로로 접어들었다가 출구 없는 마을에 발이 묶임. 직업적 지식과 관찰력 덕분에 진료소 약품의 이상 징후나 붉은 부적·폐교회의 민속적 기원을 누구보다 빠르게 눈치챈다.</pre>
+            </div>
+          </div>
+
+          <!-- Template ? -->
+          <div class="night-shift-card flex flex-col justify-between rounded-xl border border-zinc-800 bg-woodstone p-6">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-serif text-lg font-bold text-red-300">[유형 ?: 기현상 내성·특수 체질]</h3>
+                <button
+                  type="button"
+                  onclick="copyTemplate('tpl-q')"
+                  class="shrink-0 rounded border border-zinc-700 bg-obsidian px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-red-700 hover:bg-talisman hover:text-white"
+                >
+                  복사하기
+                </button>
+              </div>
+              <pre id="tpl-q" class="mt-4 whitespace-pre-wrap rounded-lg border border-zinc-800/80 bg-obsidian/80 p-4 font-sans text-xs leading-relaxed text-zinc-300 sm:text-sm">[유형 ?: 기현상 내성·특수 체질]
+밤마다 창밖에서 들려오는 괴물의 속삭임과 환청에 유독 정신이 흐려지지 않는 기묘한 체질. 그믐밤의 공명제조차 버텨내는 특이성 때문에, 보안관과 의사·아웃사이더 모두에게 가장 탐나고 반드시 독점해야 할 '특별한 존재'로 표적이 된다.</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-zinc-800 bg-obsidian py-10 text-center text-xs text-zinc-500">
+    <div class="mx-auto max-w-7xl px-4">
+      <p class="font-serif text-sm text-zinc-400">은곡(隱谷): 돌아갈 수 없는 마을 — 공식 세계관 &amp; 생존 공략 가이드</p>
+      <p class="mt-2">18:00 일몰 사이렌이 울리면 모든 문과 창을 잠그십시오. 당신의 무사한 밤을 빕니다.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Map -->
+  <div
+    id="map-modal"
+    onclick="closeMapModal(event)"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative max-h-[92vh] w-full max-w-6xl overflow-hidden rounded-xl border border-zinc-700 bg-woodstone p-3 shadow-2xl">
+      <div class="mb-2 flex items-center justify-between px-2">
+        <span id="modal-map-caption" class="font-serif text-sm font-bold text-parchment">은곡 마을 지도</span>
+        <button
+          type="button"
+          onclick="closeMapModal()"
+          class="rounded border border-zinc-700 bg-obsidian px-3 py-1 text-xs font-semibold text-zinc-300 hover:border-red-700 hover:text-white"
+        >
+          닫기 ✕
+        </button>
+      </div>
+      <div class="flex max-h-[82vh] items-center justify-center overflow-auto rounded bg-obsidian">
+        <img id="modal-map-img" src="map_memo.png" alt="확대 지도" class="max-h-[80vh] w-auto object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Clipboard Copy Toast Notification -->
+  <div
+    id="copy-toast"
+    class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-4 rounded-lg border border-red-700/80 bg-woodstone px-4 py-3 text-xs font-semibold text-parchment opacity-0 shadow-2xl transition-all duration-300"
+  >
+    <span class="mr-1.5 text-red-400">✓</span> 클립보드에 설정 템플릿이 복사되었습니다.
+  </div>
+
+  <script>
+    // 1. Live Clock & 18:00 Sunset Alert Toggle
+    let isNightAlert = false;
+
+    function updateClock() {
+      const clockEl = document.getElementById('live-clock');
+      if (!clockEl) return;
+      if (isNightAlert) {
+        clockEl.textContent = '18:00:00 [통금]';
+        return;
+      }
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      clockEl.textContent = `${hh}:${mm}:${ss}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function toggleSunsetAlert() {
+      isNightAlert = !isNightAlert;
+      const body = document.body;
+      const btn = document.getElementById('sunset-toggle-btn');
+      const label = document.getElementById('sunset-btn-label');
+      const banner = document.getElementById('night-alert-banner');
+      const dot = document.getElementById('status-dot');
+      const heroSummary = document.getElementById('hero-summary');
+
+      if (isNightAlert) {
+        body.classList.add('night-alert');
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.remove('bg-talisman/20', 'text-red-300');
+        btn.classList.add('bg-blood', 'text-white');
+        label.textContent = '일몰 경보 발령 중 (해제)';
+        banner.classList.remove('hidden');
+        dot.classList.remove('bg-emerald-500');
+        dot.classList.add('bg-red-500', 'animate-ping');
+        heroSummary.innerHTML =
+          '<span class="font-semibold text-red-400">[경고: 18:00 이후 사냥 개시]</span> 지금 창밖을 두드리는 것은 당신이 아는 사람이 아닙니다. 암막 커튼을 닫고 붉은 부적 안에서 절대 나가지 마십시오.';
+      } else {
+        body.classList.remove('night-alert');
+        btn.setAttribute('aria-pressed', 'false');
+        btn.classList.add('bg-talisman/20', 'text-red-300');
+        btn.classList.remove('bg-blood', 'text-white');
+        label.textContent = '18:00 (일몰 경보)';
+        banner.classList.add('hidden');
+        dot.classList.add('bg-emerald-500');
+        dot.classList.remove('bg-red-500', 'animate-ping');
+        heroSummary.innerHTML =
+          '외부와 모든 통신(스마트폰·인터넷·GPS)이 끊긴 산골 마을. 오후 6시 일몰 사이렌이 울리면 인간의 얼굴을 뒤집어쓴 <span class="font-semibold text-red-400">‘그것들’</span>의 사냥이 시작된다.';
+      }
+      updateClock();
+    }
+
+    // 2. Mobile Navigation Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // 3. Timeline 3-Step Tabs
+    function selectTimeline(step) {
+      const steps = ['day', 'dusk', 'night'];
+      steps.forEach((s) => {
+        const tab = document.getElementById(`tab-timeline-${s}`);
+        const panel = document.getElementById(`panel-timeline-${s}`);
+        if (s === step) {
+          tab.classList.remove('border-zinc-800', 'bg-obsidian/70');
+          tab.classList.add('border-red-700', 'bg-talisman/25');
+          tab.querySelector('span:first-child').classList.replace('text-zinc-400', 'text-red-300');
+          tab.querySelector('span:last-child').classList.replace('text-zinc-300', 'text-parchment');
+          panel.classList.remove('hidden');
+        } else {
+          tab.classList.add('border-zinc-800', 'bg-obsidian/70');
+          tab.classList.remove('border-red-700', 'bg-talisman/25');
+          tab.querySelector('span:first-child').classList.replace('text-red-300', 'text-zinc-400');
+          tab.querySelector('span:last-child').classList.replace('text-parchment', 'text-zinc-300');
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    // 4. Character Portrait Fallback (onerror)
+    function handlePortraitError(imgEl, name, role, fileName) {
+      const parent = imgEl.parentElement;
+      imgEl.style.display = 'none';
+      const fallback = document.createElement('div');
+      fallback.className =
+        'flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_30%,#1f1215,#09090b)] p-6 text-center';
+      fallback.innerHTML = `
+        <svg class="mb-3 h-16 w-16 text-zinc-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"
+            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </svg>
+        <span class="font-serif text-lg font-bold text-zinc-300">${name}</span>
+        <span class="mt-1 text-xs text-zinc-500">${role}</span>
+        <span class="mt-4 rounded border border-zinc-800 bg-obsidian/80 px-2 py-0.5 font-mono text-[10px] text-zinc-500">${fileName}</span>
+      `;
+      parent.insertBefore(fallback, parent.firstChild);
+    }
+
+    // 5. Hidden Romance Route Toggle on Character Cards
+    function toggleRomance(btn) {
+      const content = btn.nextElementSibling;
+      const isHidden = content.classList.contains('hidden');
+      content.classList.toggle('hidden');
+      const statusSpan = btn.querySelector('span:last-child');
+      statusSpan.textContent = isHidden ? '접기 ▴' : '클릭하여 확인 ▾';
+    }
+
+    // 6. Map Image Switcher & Lightbox Modal
+    let currentMapMode = 'memo';
+
+    function switchMapImage(mode) {
+      currentMapMode = mode;
+      const img = document.getElementById('village-map-img');
+      const modalImg = document.getElementById('modal-map-img');
+      const fallbackUi = document.getElementById('map-fallback-ui');
+      const fallbackTitle = document.getElementById('map-fallback-title');
+      const caption = document.getElementById('modal-map-caption');
+
+      const btnMemo = document.getElementById('btn-map-memo');
+      const btnClean = document.getElementById('btn-map-clean');
+
+      img.classList.remove('hidden');
+      fallbackUi.classList.add('hidden');
+
+      if (mode === 'memo') {
+        img.src = 'map_memo.png';
+        img.alt = '생존자 메모 지도';
+        modalImg.src = 'map_memo.png';
+        caption.textContent = '생존자 메모 지도 (map_memo.png)';
+        fallbackTitle.textContent = '생존자 메모 지도 (map_memo.png)';
+
+        btnMemo.className = 'rounded border border-red-700 bg-talisman px-3.5 py-2 text-xs font-semibold text-white transition';
+        btnClean.className = 'rounded border border-zinc-700 bg-obsidian px-3.5 py-2 text-xs font-semibold text-zinc-300 transition hover:border-zinc-500';
+      } else {
+        img.src = 'map_clean.png';
+        img.alt = '원본 지도';
+        modalImg.src = 'map_clean.png';
+        caption.textContent = '원본 지도 (map_clean.png)';
+        fallbackTitle.textContent = '원본 지도 (map_clean.png)';
+
+        btnClean.className = 'rounded border border-red-700 bg-talisman px-3.5 py-2 text-xs font-semibold text-white transition';
+        btnMemo.className = 'rounded border border-zinc-700 bg-obsidian px-3.5 py-2 text-xs font-semibold text-zinc-300 transition hover:border-zinc-500';
+      }
+    }
+
+    function handleMapError(imgEl) {
+      imgEl.classList.add('hidden');
+      document.getElementById('map-fallback-ui').classList.remove('hidden');
+    }
+
+    function openMapModal() {
+      const img = document.getElementById('village-map-img');
+      if (img.classList.contains('hidden')) return;
+      const modal = document.getElementById('map-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMapModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      const modal = document.getElementById('map-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMapModal();
+    });
+
+    // 7. Zone Tabs (Village Locations)
+    function selectZone(zone) {
+      const zones = ['central', 'east', 'west'];
+      zones.forEach((z) => {
+        const tab = document.getElementById(`zone-tab-${z}`);
+        const panel = document.getElementById(`zone-panel-${z}`);
+        if (z === zone) {
+          tab.className = 'zone-tab rounded-lg border border-red-700 bg-talisman/25 px-4 py-2.5 text-xs font-bold text-red-200 transition sm:text-sm';
+          panel.classList.remove('hidden');
+        } else {
+          tab.className = 'zone-tab rounded-lg border border-zinc-800 bg-woodstone px-4 py-2.5 text-xs font-bold text-zinc-400 transition hover:text-zinc-200 sm:text-sm';
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    // 8. Secret Hints Accordion
+    function toggleAccordion(btn) {
+      const item = btn.closest('.accordion-item');
+      item.classList.toggle('open');
+    }
+
+    // 9. Copy Template + Toast Notification
+    let toastTimer = null;
+
+    function copyTemplate(elementId) {
+      const text = document.getElementById(elementId).innerText;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(showToast).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast();
+      } catch (e) {
+        alert('복사에 실패했습니다. 텍스트를 직접 선택하여 복사해 주세요.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast() {
+      const toast = document.getElementById('copy-toast');
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+  </script>
+</body>
+</html>
